@@ -5,7 +5,8 @@
   const header = document.querySelector(".site-header");
   const menuButton = document.querySelector(".menu-toggle");
   const navMenu = document.querySelector(".nav-menu");
-  const navLinks = [...document.querySelectorAll(".nav-menu a")];
+  const menuLinks = [...document.querySelectorAll(".nav-menu a")];
+  const navLinks = menuLinks.filter((link) => link.getAttribute("href").startsWith("#"));
 
   // Mobile navigation
   const closeMenu = () => {
@@ -23,7 +24,7 @@
     document.body.classList.toggle("menu-open", willOpen);
   });
 
-  navLinks.forEach((link) => link.addEventListener("click", closeMenu));
+  menuLinks.forEach((link) => link.addEventListener("click", closeMenu));
   window.addEventListener("resize", () => {
     if (window.innerWidth > 820) closeMenu();
   });
@@ -65,6 +66,32 @@
     revealItems.forEach((item) => revealObserver.observe(item));
   } else {
     revealItems.forEach((item) => item.classList.add("visible"));
+  }
+
+  // Demonstrate how live sensor angles drive each finger's visual range state
+  const fingerRows = [...document.querySelectorAll(".finger-row")];
+  const updateFingerRanges = (step = 0) => {
+    fingerRows.forEach((row, index) => {
+      const limit = Number(row.dataset.limit);
+      const values = row.dataset.values.split(",").map(Number);
+      const value = values[(step + index) % values.length];
+      const track = row.querySelector(".range-track");
+      const reading = row.querySelector(".finger-reading");
+      const status = value > limit ? "Limit exceeded" : value >= limit * .9 ? "Near limit" : "Within range";
+
+      row.classList.toggle("near", value <= limit && value >= limit * .9);
+      row.classList.toggle("exceeded", value > limit);
+      track.style.setProperty("--value", `${Math.min(value / 90 * 100, 100)}%`);
+      track.setAttribute("aria-valuenow", String(value));
+      track.setAttribute("aria-valuetext", `${value.toFixed(1)} degrees. ${status}. Limit ${limit.toFixed(1)} degrees.`);
+      reading.innerHTML = `<b>${value.toFixed(1)}°</b> / ${limit.toFixed(1)}°<small>${status}</small>`;
+    });
+  };
+
+  updateFingerRanges();
+  if (fingerRows.length && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    let rangeStep = 0;
+    window.setInterval(() => updateFingerRanges(++rangeStep), 1800);
   }
 
   // Accessible gallery lightbox

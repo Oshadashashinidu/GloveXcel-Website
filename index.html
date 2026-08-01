@@ -18,7 +18,7 @@
   <svg class="svg-sprite" aria-hidden="true">
     <symbol id="i-hand" viewBox="0 0 24 24"><path d="M7.5 11V5.5a1.5 1.5 0 0 1 3 0V10m0-5.5a1.5 1.5 0 0 1 3 0V10m0-4.5a1.5 1.5 0 0 1 3 0V11m0-3.5a1.5 1.5 0 0 1 3 0V15c0 4-2.6 7-7 7h-1c-2.5 0-4.4-1.2-5.8-3L3 15.2a1.7 1.7 0 0 1 2.6-2.1L7.5 15"/></symbol>
     <symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 12h3l2-7 4 14 3-10 2 3h4"/></symbol>
-    <symbol id="i-vibrate" viewBox="0 0 24 24"><rect x="8" y="4" width="8" height="16" rx="2"/><path d="M4.5 8a6 6 0 0 0 0 8M2 6a9 9 0 0 0 0 12M19.5 8a6 6 0 0 1 0 8M22 6a9 9 0 0 1 0 12"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h10m4 0h2M4 12h3m4 0h9M4 18h8m4 0h4"/><circle cx="16" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="14" cy="18" r="2"/></symbol>
     <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10m6 10V4m6 16v-7m5 7H2"/></symbol>
     <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2m1-13a3 3 0 0 1 0 6m2 1a5 5 0 0 1 3 4v2"/></symbol>
     <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8v9H4v-9"/><path d="M9 20v-6h6v6"/></symbol>
@@ -56,8 +56,9 @@
         <a href="#software">Software</a>
         <a href="#testing">Testing</a>
         <a href="#team">Team</a>
+        <a class="mobile-login" href="https://e21-3yp-glove-xcel.vercel.app/">Login</a>
       </div>
-      <a class="button button-small nav-cta" href="#features">View Features <svg><use href="#i-arrow"/></svg></a>
+      <a class="button button-small nav-cta" href="https://e21-3yp-glove-xcel.vercel.app/">Login <svg><use href="#i-arrow"/></svg></a>
     </nav>
   </header>
 
@@ -77,7 +78,7 @@
           </div>
           <ul class="hero-indicators" aria-label="Core capabilities">
             <li><span></span>Wearable Motion Tracking</li>
-            <li><span></span>Real-Time Haptic Feedback</li>
+            <li><span></span>Per-Finger Visual Guidance</li>
             <li><span></span>Remote Therapist Monitoring</li>
             <li><span></span>Home-Based Rehabilitation</li>
           </ul>
@@ -89,7 +90,7 @@
           </div>
           <div class="float-card fc-one"><span class="pulse"></span><div><b>Motion Sensors</b><small>Movement capture</small></div></div>
           <div class="float-card fc-two"><svg><use href="#i-chip"/></svg><div><b>ESP32 Control</b><small>Live processing</small></div></div>
-          <div class="float-card fc-three"><svg><use href="#i-vibrate"/></svg><div><b>Haptic Feedback</b><small>Guided response</small></div></div>
+          <div class="float-card fc-three"><svg><use href="#i-sliders"/></svg><div><b>Visual Limits</b><small>Per-finger guidance</small></div></div>
           <div class="float-card fc-four"><svg><use href="#i-gauge"/></svg><div><b>Force Control</b><small>Adjustable resistance</small></div></div>
         </div>
       </div>
@@ -105,9 +106,35 @@
         </div>
         <div class="card-grid four-col">
           <article class="feature-card reveal"><div class="icon-box"><svg><use href="#i-wave"/></svg></div><h3>Motion Tracking</h3><p>Tracks finger bending, hand orientation, and rehabilitation movements using embedded wearable sensors.</p><span class="card-index">01</span></article>
-          <article class="feature-card reveal"><div class="icon-box"><svg><use href="#i-vibrate"/></svg></div><h3>Haptic Guidance</h3><p>Provides vibration feedback when the patient performs an incorrect or incomplete movement.</p><span class="card-index">02</span></article>
+          <article class="feature-card reveal"><div class="icon-box"><svg><use href="#i-sliders"/></svg></div><h3>Visual Range Guidance</h3><p>Shows every finger's live angle against its individual movement limit, making corrections easy to identify.</p><span class="card-index">02</span></article>
           <article class="feature-card reveal"><div class="icon-box"><svg><use href="#i-chart"/></svg></div><h3>Exercise Analytics</h3><p>Records repetitions, angles, force levels, exercise sessions, and rehabilitation progress.</p><span class="card-index">03</span></article>
           <article class="feature-card reveal"><div class="icon-box"><svg><use href="#i-users"/></svg></div><h3>Remote Monitoring</h3><p>Allows doctors and therapists to review patient performance and rehabilitation history remotely.</p><span class="card-index">04</span></article>
+        </div>
+        <div class="range-showcase reveal" aria-labelledby="range-title">
+          <div class="range-showcase-copy">
+            <span class="kicker">Live visual guidance</span>
+            <h3 id="range-title">See every finger. Know every limit.</h3>
+            <p>Each slider follows the finger's movement in real time. The marker shows its prescribed limit, while colour and status changes make a near-limit or exceeded movement immediately clear.</p>
+            <div class="range-legend" aria-label="Range status legend"><span><i class="legend-safe"></i>Within range</span><span><i class="legend-near"></i>Near limit</span><span><i class="legend-over"></i>Limit exceeded</span></div>
+          </div>
+          <div class="finger-monitor" aria-label="Demonstration of live finger movement ranges">
+            <div class="monitor-heading"><span>Live finger range</span><small>Target limits set during calibration</small></div>
+            <div class="finger-row" data-limit="65" data-values="42,55,63,70,58">
+              <span class="finger-name">Thumb</span><div class="range-track" role="progressbar" aria-label="Thumb angle" aria-valuemin="0" aria-valuemax="90" aria-valuenow="42" style="--limit:72.22%;--value:46.67%"><span class="range-fill"></span><span class="limit-marker"></span></div><span class="finger-reading"><b>42.0°</b> / 65.0°<small>Within range</small></span>
+            </div>
+            <div class="finger-row" data-limit="70" data-values="48,61,68,74,54">
+              <span class="finger-name">Index</span><div class="range-track" role="progressbar" aria-label="Index finger angle" aria-valuemin="0" aria-valuemax="90" aria-valuenow="48" style="--limit:77.78%;--value:53.33%"><span class="range-fill"></span><span class="limit-marker"></span></div><span class="finger-reading"><b>48.0°</b> / 70.0°<small>Within range</small></span>
+            </div>
+            <div class="finger-row" data-limit="68" data-values="50,63,72,66,54">
+              <span class="finger-name">Middle</span><div class="range-track" role="progressbar" aria-label="Middle finger angle" aria-valuemin="0" aria-valuemax="90" aria-valuenow="50" style="--limit:75.56%;--value:55.56%"><span class="range-fill"></span><span class="limit-marker"></span></div><span class="finger-reading"><b>50.0°</b> / 68.0°<small>Within range</small></span>
+            </div>
+            <div class="finger-row" data-limit="66" data-values="45,57,64,69,51">
+              <span class="finger-name">Ring</span><div class="range-track" role="progressbar" aria-label="Ring finger angle" aria-valuemin="0" aria-valuemax="90" aria-valuenow="45" style="--limit:73.33%;--value:50%"><span class="range-fill"></span><span class="limit-marker"></span></div><span class="finger-reading"><b>45.0°</b> / 66.0°<small>Within range</small></span>
+            </div>
+            <div class="finger-row" data-limit="62" data-values="39,53,60,65,47">
+              <span class="finger-name">Pinky</span><div class="range-track" role="progressbar" aria-label="Pinky finger angle" aria-valuemin="0" aria-valuemax="90" aria-valuenow="39" style="--limit:68.89%;--value:43.33%"><span class="range-fill"></span><span class="limit-marker"></span></div><span class="finger-reading"><b>39.0°</b> / 62.0°<small>Within range</small></span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -124,7 +151,7 @@
           <span class="kicker">About GloveXcel</span>
           <h2>Accessible and Measurable <span class="gradient-text">Home Rehabilitation</span></h2>
           <p>GloveXcel is a rehabilitation system created to make hand therapy more accessible, interactive, and measurable. It is designed for patients who require repeated hand exercises but may experience difficulty travelling to therapy centres regularly.</p>
-          <p>GloveXcel combines wearable sensors, an ESP32-based control unit, haptic feedback, and a web or mobile dashboard to guide patients through rehabilitation exercises. The system allows patients to complete therapy sessions from home while giving therapists access to progress data.</p>
+          <p>GloveXcel combines wearable sensors, an ESP32-based control unit, per-finger visual range guidance, and a web or mobile dashboard to guide patients through rehabilitation exercises. The system allows patients to complete therapy sessions from home while giving therapists access to progress data.</p>
           <ul class="check-list">
             <li><svg><use href="#i-check"/></svg>Patient-specific calibration</li>
             <li><svg><use href="#i-check"/></svg>Therapist-defined exercise targets</li>
@@ -173,7 +200,7 @@
         <div class="section-heading reveal"><span class="kicker">Key functionalities</span><h2>A Connected System for <span class="gradient-text">Guided Recovery</span></h2><p>From the first calibration to long-term session review, each feature supports a clearer rehabilitation workflow.</p></div>
         <div class="card-grid three-col">
           <article class="function-card reveal"><div class="icon-box"><svg><use href="#i-wave"/></svg></div><h3>Motion Tracking</h3><p>Tracks finger and hand movement using embedded wearable sensors.</p></article>
-          <article class="function-card reveal"><div class="icon-box"><svg><use href="#i-vibrate"/></svg></div><h3>Real-Time Haptic Feedback</h3><p>Uses vibration motors to alert patients when a movement requires correction.</p></article>
+          <article class="function-card reveal"><div class="icon-box"><svg><use href="#i-sliders"/></svg></div><h3>Per-Finger Visual Limits</h3><p>Updates five individual sliders live and clearly identifies which finger is near or beyond its calibrated limit.</p></article>
           <article class="function-card reveal"><div class="icon-box"><svg><use href="#i-target"/></svg></div><h3>Patient Calibration</h3><p>Stores patient-specific minimum and maximum finger movement values.</p></article>
           <article class="function-card reveal"><div class="icon-box"><svg><use href="#i-settings"/></svg></div><h3>Doctor Calibration</h3><p>Stores doctor or reference movement values for comparison with patient performance.</p></article>
           <article class="function-card reveal"><div class="icon-box"><svg><use href="#i-hand"/></svg></div><h3>Live Exercise Mode</h3><p>Displays real-time glove movement and monitors the patient’s current hand motion.</p></article>
@@ -196,7 +223,7 @@
           <div class="connector" aria-hidden="true"><svg><use href="#i-arrow"/></svg></div>
           <article class="process-card reveal"><span class="step">03</span><div class="process-icon"><svg><use href="#i-target"/></svg></div><h3>Movement Comparison</h3><p>Live movements are compared with patient calibration, doctor calibration, or exercise targets.</p></article>
           <div class="connector" aria-hidden="true"><svg><use href="#i-arrow"/></svg></div>
-          <article class="process-card reveal"><span class="step">04</span><div class="process-icon"><svg><use href="#i-vibrate"/></svg></div><h3>Haptic Feedback</h3><p>Vibration motors alert the patient when movement correction is required.</p></article>
+          <article class="process-card reveal"><span class="step">04</span><div class="process-icon"><svg><use href="#i-sliders"/></svg></div><h3>Visual Limit Guidance</h3><p>Individual sliders identify the exact finger that is near or beyond its target range.</p></article>
           <div class="connector" aria-hidden="true"><svg><use href="#i-arrow"/></svg></div>
           <article class="process-card reveal"><span class="step">05</span><div class="process-icon"><svg><use href="#i-chart"/></svg></div><h3>Progress Recording</h3><p>Exercise results and analytics are stored for patient and therapist review.</p></article>
         </div>
@@ -206,17 +233,16 @@
     <!-- Hardware -->
     <section class="section hardware" id="components">
       <div class="container">
-        <div class="split-heading reveal"><div><span class="kicker">Hardware components</span><h2>Engineering the <span class="gradient-text">Wearable System</span></h2></div><p>A coordinated set of sensors, feedback devices, control electronics, and mechanical elements.</p></div>
+        <div class="split-heading reveal"><div><span class="kicker">Hardware components</span><h2>Engineering the <span class="gradient-text">Wearable System</span></h2></div><p>A coordinated set of sensors, control electronics, and mechanical elements.</p></div>
         <div class="hardware-grid">
           <article class="hardware-card reveal"><span>01</span><div><h3>Potentiometers</h3><p>Measure finger joint movement.</p></div></article>
           <article class="hardware-card reveal"><span>02</span><div><h3>Strain Gauges</h3><p>Detect bending and force-related changes.</p></div></article>
           <article class="hardware-card reveal"><span>03</span><div><h3>Accelerometers</h3><p>Track hand orientation and motion.</p></div></article>
           <article class="hardware-card reveal"><span>04</span><div><h3>ESP32 Microcontroller</h3><p>Processes sensor data and manages wireless communication.</p></div></article>
-          <article class="hardware-card reveal"><span>05</span><div><h3>Vibration Motors</h3><p>Provide haptic correction feedback to the patient.</p></div></article>
-          <article class="hardware-card reveal"><span>06</span><div><h3>Encoder Motor</h3><p>Supports adjustable resistive force control.</p></div></article>
-          <article class="hardware-card reveal"><span>07</span><div><h3>Spring Mechanism</h3><p>Creates therapeutic resistance during finger movement.</p></div></article>
-          <article class="hardware-card reveal"><span>08</span><div><h3>Rechargeable Battery</h3><p>Powers the wearable glove system.</p></div></article>
-          <article class="hardware-card reveal"><span>09</span><div><h3>Glove Structure</h3><p>Holds sensors, control components, and feedback devices securely on the hand.</p></div></article>
+          <article class="hardware-card reveal"><span>05</span><div><h3>Encoder Motor</h3><p>Supports adjustable resistive force control.</p></div></article>
+          <article class="hardware-card reveal"><span>06</span><div><h3>Spring Mechanism</h3><p>Creates therapeutic resistance during finger movement.</p></div></article>
+          <article class="hardware-card reveal"><span>07</span><div><h3>Rechargeable Battery</h3><p>Powers the wearable glove system.</p></div></article>
+          <article class="hardware-card reveal"><span>08</span><div><h3>Glove Structure</h3><p>Holds sensors, control components, and resistance elements securely on the hand.</p></div></article>
         </div>
       </div>
     </section>
@@ -319,7 +345,7 @@
           <article class="reveal"><span class="status tested">Tested</span><h3>Sensor Accuracy</h3><p>Sensor readings reviewed across intended hand movements.</p></article>
           <article class="reveal"><span class="status verified">Verified</span><h3>Patient Calibration</h3><p>Patient range capture and stored values checked.</p></article>
           <article class="reveal"><span class="status verified">Verified</span><h3>Doctor Calibration</h3><p>Reference movement capture and comparison checked.</p></article>
-          <article class="reveal"><span class="status tested">Tested</span><h3>Haptic Response</h3><p>Correction feedback behaviour tested against triggers.</p></article>
+          <article class="reveal"><span class="status tested">Tested</span><h3>Visual Limit Alerts</h3><p>Per-finger range states and exceeded-limit indicators tested against sensor values.</p></article>
           <article class="reveal"><span class="status tested">Tested</span><h3>Exercise Tracking</h3><p>Repetitions, targets, and movement records checked.</p></article>
           <article class="reveal"><span class="status verified">Verified</span><h3>Live Exercise Mode</h3><p>Real-time movement workflow and display verified.</p></article>
           <article class="reveal"><span class="status verified">Verified</span><h3>Preloaded Exercise Mode</h3><p>Assigned exercise flow and target handling verified.</p></article>
